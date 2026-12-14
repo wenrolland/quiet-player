@@ -1,5 +1,5 @@
 # Quiet Player
-
+![Quiet-Player v0.5](https://github.com/wenrolland/quiet-player/blob/main/quiet-player-v0.5.png)
 [English](#english) | [Français](#francais)
 
 <a id="english"></a>
