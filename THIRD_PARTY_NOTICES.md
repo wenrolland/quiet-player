@@ -24,10 +24,6 @@ not external software, services or media.
 - **YouTube / Google**: video content and trademarks belong to their respective
   owners. No video files, logos or thumbnails are distributed with the app.
 
-Private research captures and downloaded third-party JavaScript are excluded
-from Git. Quiet Player is independent and is not affiliated with or endorsed
-by YouTube, Google, SponsorBlock, yt-dlp or SkipCut.
-
 ---
 
 <a id="francais"></a>
@@ -40,7 +36,5 @@ La licence MIT du fichier [LICENSE](LICENSE) couvre le code original de cette ap
 - **Node.js** : https://nodejs.org. Environnement d’exécution installé séparément, soumis à sa propre licence et aux avis de ses dépendances.
 - **SponsorBlock** : https://sponsor.ajay.app. Service externe facultatif. Les données de segments relèvent de sa licence et de ses règles publiées. Quiet Player les demande à la volée ; aucune base de données n’est redistribuée.
 - **YouTube / Google** : les vidéos et marques appartiennent à leurs propriétaires respectifs. Aucun fichier vidéo, logo ou miniature n’est distribué avec l’application.
-
-Les captures de recherche privées et le JavaScript tiers téléchargé sont exclus de Git. Quiet Player est indépendant : il n’est ni affilié à ni approuvé par YouTube, Google, SponsorBlock, yt-dlp ou SkipCut.
 
 Le texte anglais de [LICENSE](LICENSE) est conservé tel quel et fait foi. Cette documentation française ne remplace pas les licences des tiers.
