@@ -18,8 +18,7 @@ embedded player interface.
 
 **Internet is required.** The interface/server runs locally, but media comes
 from YouTube/Google. YouTube changes can break extraction; permanent ad-free
-availability is not guaranteed. This independent application is not affiliated
-with YouTube, Google, yt-dlp or SkipCut.
+availability is not guaranteed.
 
 ### Quick start — Windows
 
@@ -255,7 +254,7 @@ Lecteur local pour écouter des vidéos YouTube publiques sans fil de recommanda
 - Interface anglais/français, mode concentration, minuterie de veille, SponsorBlock facultatif et historique local sur demande.
 - Moteur yt-dlp mis à jour séparément, avec vérification de la somme de contrôle et retour à la version précédente.
 
-**Une connexion Internet est nécessaire.** L’interface et le serveur fonctionnent sur votre ordinateur ; les médias proviennent de YouTube/Google. Les changements de YouTube peuvent interrompre l’extraction : un accès durablement sans publicité n’est pas garanti. Cette application indépendante n’est affiliée ni à YouTube, ni à Google, ni à yt-dlp, ni à SkipCut.
+**Une connexion Internet est nécessaire.** L’interface et le serveur fonctionnent sur votre ordinateur ; les médias proviennent de YouTube/Google. Les changements de YouTube peuvent interrompre l’extraction : un accès durablement sans publicité n’est pas garanti.
 
 ### Démarrage rapide sous Windows
 Prérequis : Windows x64, [Node.js 22 ou version ultérieure](https://nodejs.org) et un navigateur récent. Les scripts utilisent Windows PowerShell. Versions minimales : Chrome/Edge 123+, Firefox 120+ ou Safari 17.5+. Windows avec Edge est l’environnement de lecture validé.
