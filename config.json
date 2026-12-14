@@ -1,0 +1,7 @@
+{
+  "port": 4173,
+  "extractorTimeoutMs": 90000,
+  "maxConcurrentExtractions": 2,
+  "videoFormat": "best[ext=mp4][vcodec!=none][acodec!=none]/best[vcodec!=none][acodec!=none]",
+  "audioFormat": "bestaudio[ext=m4a]/bestaudio[ext=webm]/bestaudio"
+}

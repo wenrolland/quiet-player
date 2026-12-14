@@ -1,0 +1,23 @@
+{
+  "name": "quiet-player",
+  "version": "1.0.0",
+  "description": "A local, distraction-free YouTube player with nature-inspired day and night themes.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:live": "node scripts/live-check.mjs",
+    "test:browser": "node scripts/browser-check.mjs",
+    "test:ui": "playwright test",
+    "check:upload": "node scripts/check-upload.mjs",
+    "package:source": "node scripts/package-source.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script src="/theme.js"></script>
+  <meta name="description" content="A local player for uninterrupted listening.">
+  <title>Quiet Player</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#content" data-i18n="skip">Skip to player</a>
+<header>
+  <a class="brand" href="/">Quiet Player</a>
+  <div class="header-actions">
+    <button id="language" type="button" lang="fr" aria-label="Passer en français" title="Passer en français">FR</button>
+    <button id="theme" type="button"><span class="theme-to-day"><span aria-hidden="true">☀️</span><span class="sr-only" data-i18n="day">Use day colors</span></span><span class="theme-to-night"><span aria-hidden="true">🌙</span><span class="sr-only" data-i18n="night">Use night colors</span></span></button>
+    <button id="focus" type="button" aria-pressed="false">Enter focus mode</button>
+  </div>
+</header>
+<main>
+  <div class="intro secondary"><h1 id="content" tabindex="-1" data-i18n="heading">Make room for listening.</h1><p data-i18n="intro">One video. No feed, comments, or recommendations.</p></div>
+  <form id="load-form" class="secondary">
+    <label for="url" data-i18n="urlLabel">YouTube video link</label>
+    <div class="input-row"><input id="url" name="url" type="text" required spellcheck="false" autocomplete="off" placeholder="https://www.youtube.com/watch?v=…" aria-describedby="link-help"><button id="load" class="primary" type="submit" data-i18n="load">Load video</button></div>
+    <p class="hint" id="link-help" data-i18n="linkHelp">YouTube, Shorts and youtu.be links work here.</p>
+  </form>
+  <div class="player-shell">
+    <video id="player" controls playsinline preload="none" hidden aria-label="Video player" data-i18n-label="videoPlayer"></video>
+    <div id="empty"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 28V20a12 12 0 0 1 24 0v8"/><rect x="8" y="24" width="7" height="13" rx="3"/><rect x="33" y="24" width="7" height="13" rx="3"/></svg><p id="empty-message">Your listening space is ready.</p><span id="empty-hint" data-i18n="emptyHint">Paste a link above to begin.</span></div>
+    <audio id="audio" controls preload="none" hidden aria-label="Audio player" data-i18n-label="audioPlayer"></audio>
+  </div>
+  <div class="track"><div><h2 id="title">Nothing playing yet</h2><p id="byline">Your videos stay out of the feed.</p></div><button id="retry" type="button" hidden data-i18n="retry">Reload stream</button></div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <progress id="loading" aria-label="Loading stream" data-i18n-label="loading" hidden></progress>
+  <div class="settings secondary">
+    <label for="mode"><span data-i18n="playback">Playback</span><select id="mode"><option value="video" data-i18n="videoMode">Video + audio</option><option value="audio" data-i18n="audioMode">Audio only</option></select></label>
+    <label for="speed"><span data-i18n="speed">Speed</span><select id="speed"><option value="0.85">0.85×</option><option value="0.90">0.90×</option><option value="0.95">0.95×</option><option value="1.00" selected>1.00×</option><option value="1.05">1.05×</option><option value="1.10">1.10×</option><option value="1.15">1.15×</option><option value="1.20">1.20×</option><option value="1.25">1.25×</option></select></label>
+    <label for="sleep"><span data-i18n="sleep">Sleep timer</span><select id="sleep"><option value="0" data-i18n="sleepOff">Off</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option></select></label>
+  </div>
+  <div class="preferences secondary">
+    <label class="check"><input id="sponsor" type="checkbox"><span data-i18n="sponsorToggle">Skip known sponsor segments</span></label>
+    <p class="hint" id="sponsor-note">Optional: sends the video ID to SponsorBlock. Crowd-sourced coverage varies.</p>
+    <label class="check"><input id="remember" type="checkbox"><span data-i18n="remember">Remember my last 10 videos on this browser</span></label>
+    <div id="history" hidden><h2 data-i18n="recent">Recently played</h2><ul id="history-list"></ul><button id="clear" type="button" data-i18n="clearHistory">Clear history</button></div>
+  </div>
+  <details class="secondary">
+    <summary data-i18n="troubleshooting">Playback engine &amp; troubleshooting</summary>
+    <p id="health">Checking local playback engine…</p><button id="diagnostics" type="button" data-i18n="checkEngine">Check engine</button>
+    <p><span data-i18n="helpUpdateBefore">When YouTube changes, close the server and run </span><strong>Update engine.cmd</strong><span data-i18n="helpUpdateAfter">, then reopen the app. This updates the extractor without replacing your player or preferences.</span></p>
+    <p><span data-i18n="helpNightlyBefore">If the stable engine still fails, run </span><code>Update engine.cmd -Channel nightly</code><span data-i18n="helpRollbackBefore">. Undo an update with </span><code>Update engine.cmd -Rollback</code>.</p>
+    <p><span data-i18n="helpExpiredBefore">Stream expired? Choose </span><strong data-i18n="retry">Reload stream</strong><span data-i18n="helpExpiredAfter">. Some videos are private, age-restricted, region-blocked, or unavailable to this engine. We do not silently switch to an ad-supported embed.</span></p>
+    <p data-i18n="helpCaptions">This app uses native media controls. Creator-provided captions and transcripts are not currently imported; use YouTube for those accessibility features. Combined video quality depends on available formats; try audio-only if video fails.</p>
+  </details>
+</main>
+<footer class="secondary"><span data-i18n="footerLocal">Runs on your computer. Video streams still require internet.</span><br><span data-i18n="footerPrivacy">No analytics. No account. Support creators whose work you enjoy.</span></footer>
+</body>
+</html>
